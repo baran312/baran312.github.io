@@ -1,0 +1,9 @@
+Fraunces — Copyright 2020 The Fraunces Project Authors (github.com/undercasetype/Fraunces)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+The license is available with a FAQ at: https://openfontlicense.org
+
+The two files here (Fraunces-Light.ttf: wght 320 / opsz 144 / SOFT 50, Fraunces-SemiBold.ttf:
+wght 600 / opsz 72 / SOFT 30) are static instances of the Fraunces variable font, made with
+fontTools from the Google Fonts latin + latin-ext subsets and merged into one file each.
+TODO: add the full OFL 1.1 text (OFL.txt from the Fraunces repository) next to this file.

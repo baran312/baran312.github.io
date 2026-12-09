@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0B0420">
+<title>LUU · Paylaşılan radyo</title>
+<meta property="og:title" content="LUU · Paylaşılan radyo">
+<meta property="og:description" content="Bu radyoyu LUU'da dinle.">
+<!-- No analytics, no cookies, no third-party request on load. The Radio Browser catalog is only
+     contacted when the visitor taps “Burada dinle”. -->
+<style>
+  @font-face { font-family: "Fraunces"; src: url("Fraunces-SemiBold.ttf") format("truetype"); font-weight: 600; font-display: swap; }
+  :root {
+    --night: #0B0420; --cocoon: #160A36; --cocoon2: #22124F; --amethyst: #7B5CFF;
+    --amethyst-light: #B39CFF; --off-white: #ECEEDC; --mist: #A7A2C2; --dawn: #FFB25C; --dawn-deep: #FF8A3D;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { height: 100%; }
+  body {
+    background: radial-gradient(120% 70% at 50% 108%, #3a1f78 0%, #1a0b44 38%, var(--night) 72%);
+    color: var(--off-white);
+    font: 16px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    display: grid; place-items: center; padding: 28px 22px calc(28px + env(safe-area-inset-bottom));
+    -webkit-font-smoothing: antialiased; overflow: hidden;
+  }
+  .stage { width: 100%; max-width: 380px; text-align: center; display: grid; gap: 18px; justify-items: center; }
+  .logo { font: 600 15px/1 "Fraunces", Georgia, serif; letter-spacing: .38em; color: var(--amethyst-light); padding-left: .38em; }
+  .halo { position: relative; width: 170px; height: 170px; display: grid; place-items: center; margin: 6px 0 2px; }
+  .halo::before { content: ""; position: absolute; inset: 18px; border-radius: 50%; background: var(--dawn); opacity: .18; filter: blur(26px); }
+  .ring { position: absolute; width: 112px; height: 112px; border-radius: 50%; border: 1.2px solid var(--dawn); opacity: 0; animation: ripple 2.4s ease-out infinite; }
+  .ring:nth-child(2) { animation-delay: .8s; } .ring:nth-child(3) { animation-delay: 1.6s; }
+  @keyframes ripple { 0% { transform: scale(1); opacity: .55; } 100% { transform: scale(1.7); opacity: 0; } }
+  .orb { width: 104px; height: 104px; border-radius: 50%;
+    background: radial-gradient(circle at 50% 62%, #ffe0a8 0%, var(--dawn) 34%, var(--dawn-deep) 62%, #7a3a8a 100%);
+    box-shadow: 0 0 0 1.5px rgba(255,178,92,.55), 0 0 36px rgba(255,178,92,.35);
+    display: grid; place-items: center; }
+  .orb svg { width: 44px; height: 44px; }
+  .eyebrow { font-size: 11px; font-weight: 600; letter-spacing: .2em; color: var(--mist); }
+  h1 { font: 600 clamp(26px, 8vw, 32px)/1.15 "Fraunces", Georgia, serif; overflow-wrap: anywhere; }
+  .note { font-size: 14px; color: var(--mist); min-height: 1.45em; }
+  .actions { display: grid; gap: 10px; width: 100%; margin-top: 4px; }
+  .btn { display: flex; align-items: center; justify-content: center; gap: 9px; height: 54px; border-radius: 27px;
+    font-size: 16px; font-weight: 600; text-decoration: none; border: 0; cursor: pointer; width: 100%;
+    transition: transform 90ms ease, filter 90ms ease; -webkit-tap-highlight-color: transparent; }
+  .btn:active { transform: scale(.96); filter: brightness(.88); }
+  .btn.primary { background: #E8EDD6; color: var(--night); box-shadow: 0 10px 28px rgba(0,0,0,.4); }
+  .btn.ghost { background: rgba(34,18,79,.85); color: var(--off-white); border: 1px solid rgba(179,156,255,.2); }
+  .btn svg { width: 18px; height: 18px; }
+  .later { display: none; gap: 10px; }
+  .later.on { display: grid; }
+  .small { font-size: 12px; color: var(--mist); }
+  audio { display: none; }
+  /* Settling choreography: background → hero → title → note → buttons last (0.1 s steps). */
+  .in { opacity: 0; transform: translateY(10px); animation: settle .45s cubic-bezier(.2,.8,.2,1) forwards; }
+  .d1 { animation-delay: .05s; } .d2 { animation-delay: .15s; } .d3 { animation-delay: .25s; }
+  .d4 { animation-delay: .35s; } .d5 { animation-delay: .45s; }
+  @keyframes settle { to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) {
+    .in { animation: none; opacity: 1; transform: none; } .ring { animation: none; opacity: .25; }
+  }
+</style>
+</head>
+<body>
+<main class="stage">
+  <div class="logo in d1">LUU</div>
+  <div class="halo in d2" aria-hidden="true">
+    <span class="ring"></span><span class="ring"></span><span class="ring"></span>
+    <div class="orb">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#0B0420" stroke-width="1.8" stroke-linecap="round">
+        <circle cx="12" cy="12" r="2.2" fill="#0B0420" stroke="none"/>
+        <path d="M8.2 8.2a5.4 5.4 0 0 0 0 7.6M15.8 8.2a5.4 5.4 0 0 1 0 7.6M5.4 5.4a9.3 9.3 0 0 0 0 13.2M18.6 5.4a9.3 9.3 0 0 1 0 13.2"/>
+      </svg>
+    </div>
+  </div>
+  <div class="eyebrow in d3">SANA BİR RADYO GÖNDERİLDİ</div>
+  <h1 class="in d3" id="name">Paylaşılan radyo</h1>
+  <p class="note in d4" id="note">LUU açılıyor…</p>
+  <div class="actions in d5">
+    <a class="btn primary" id="open" href="#">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l10.5-6.5z"/></svg>
+      LUU'da dinle
+    </a>
+    <div class="later" id="later">
+      <button class="btn ghost" id="listen" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg>
+        <span id="listenLabel">Burada dinle</span>
+      </button>
+      <p class="small" id="getApp">LUU henüz App Store'da değil. Uygulamayı bu bağlantıyı gönderen kişiden isteyebilirsin.</p>
+    </div>
+  </div>
+  <audio id="player" preload="none"></audio>
+</main>
+<script>
+(function () {
+  "use strict";
+  var params = new URLSearchParams(location.search);
+  var id = (params.get("id") || "").toLowerCase();
+  var name = (params.get("n") || "").trim().slice(0, 80);
+  var valid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(id);
+  var nameEl = document.getElementById("name"), note = document.getElementById("note");
+  var open = document.getElementById("open"), later = document.getElementById("later");
+  var listen = document.getElementById("listen"), listenLabel = document.getElementById("listenLabel");
+  var audio = document.getElementById("player");
+
+  if (name) { nameEl.textContent = name; document.title = name + " · LUU"; }
+  if (!valid) {
+    note.textContent = "Bu bağlantı eksik görünüyor. Gönderen kişiden yeniden iste.";
+    open.style.display = "none";
+    return;
+  }
+  var appURL = "luu://station/" + id + (name ? "?n=" + encodeURIComponent(name) : "");
+  open.href = appURL;
+
+  function showLater() {
+    note.textContent = "LUU yüklü değilse radyoyu burada da dinleyebilirsin.";
+    later.classList.add("on");
+  }
+  // Try the app once; if the page is still in front after a moment, LUU is probably not installed.
+  var left = false;
+  document.addEventListener("visibilitychange", function () { if (document.hidden) left = true; });
+  setTimeout(function () { location.href = appURL; }, 350);
+  setTimeout(function () { if (!left) showLater(); else note.textContent = "LUU'da açıldı."; }, 1800);
+  open.addEventListener("click", function () { setTimeout(function () { if (!document.hidden) showLater(); }, 1500); });
+
+  // Only on tap: ask the public Radio Browser catalog for the stream (https streams only, since
+  // browsers block http audio on an https page).
+  var servers = ["https://de1.api.radio-browser.info", "https://de2.api.radio-browser.info", "https://fi1.api.radio-browser.info"];
+  function lookup(i) {
+    if (i >= servers.length) return Promise.reject(new Error("unreachable"));
+    return fetch(servers[i] + "/json/stations/byuuid?uuids=" + id, { referrerPolicy: "no-referrer" })
+      .then(function (r) { if (!r.ok) throw new Error("status"); return r.json(); })
+      .catch(function () { return lookup(i + 1); });
+  }
+  var playing = false;
+  listen.addEventListener("click", function () {
+    if (playing) { audio.pause(); playing = false; listenLabel.textContent = "Burada dinle"; return; }
+    listenLabel.textContent = "Bağlanıyor…";
+    lookup(0).then(function (rows) {
+      var row = rows && rows[0];
+      var url = row && (row.url_resolved || row.url);
+      if (!row) throw new Error("gone");
+      if (!name && row.name) nameEl.textContent = row.name.trim();
+      if (!url || url.indexOf("https://") !== 0) throw new Error("insecure");
+      audio.src = url;
+      return audio.play();
+    }).then(function () {
+      playing = true; listenLabel.textContent = "Durdur";
+    }).catch(function (e) {
+      listenLabel.textContent = "Yeniden dene";
+      note.textContent = e && e.message === "insecure"
+        ? "Bu yayın tarayıcıda çalmıyor; LUU'da dinleyebilirsin."
+        : "Bu radyo şu an bulunamadı. Biraz sonra yeniden dene.";
+    });
+  });
+})();
+</script>
+</body>
+</html>
